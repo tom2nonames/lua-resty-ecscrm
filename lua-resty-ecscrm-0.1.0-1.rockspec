@@ -50,5 +50,11 @@ build = {
         ["resty.ecscrm.push"] = "lib/resty/ecscrm/push.lua",
         ["resty.ecscrm.callback"] = "lib/resty/ecscrm/callback.lua",
         ["resty.ecscrm.sign_sha256"] = "lib/resty/ecscrm/sign_sha256.lua",
+        ["resty.ecscrm.org"] = "lib/resty/ecscrm/org.lua",
+        ["resty.ecscrm.config"] = "lib/resty/ecscrm/config.lua",
+        ["resty.ecscrm.stat"] = "lib/resty/ecscrm/stat.lua",
+        ["resty.ecscrm.tag"] = "lib/resty/ecscrm/tag.lua",
+        ["resty.ecscrm.lead"] = "lib/resty/ecscrm/lead.lua",
+        ["resty.ecscrm.ai"] = "lib/resty/ecscrm/ai.lua",
     },
 }

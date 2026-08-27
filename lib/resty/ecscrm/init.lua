@@ -14,9 +14,20 @@ local _M = {
 }
 
 --- 业务域模块（存在则装载；后续里程碑逐个补齐）
-local DOMAINS = {
-    "customer", "contact", "track", "task", "push", "callback",
-    "org", "config", "stat", "tag", "lead", "ai",
+-- 注意: 配置域挂载在 client.cfg 下（client.config 保留给客户端设置）
+local DOMAIN_MODULES = {
+    customer = "resty.ecscrm.customer",
+    contact  = "resty.ecscrm.contact",
+    track    = "resty.ecscrm.track",
+    task     = "resty.ecscrm.task",
+    push     = "resty.ecscrm.push",
+    callback = "resty.ecscrm.callback",
+    cfg      = "resty.ecscrm.config",
+    org      = "resty.ecscrm.org",
+    stat     = "resty.ecscrm.stat",
+    tag      = "resty.ecscrm.tag",
+    lead     = "resty.ecscrm.lead",
+    ai       = "resty.ecscrm.ai",
 }
 
 --- 校验配置
@@ -63,10 +74,10 @@ end
 function _M.new(config)
     validate_config(config)
     local self = setmetatable({ config = config }, { __index = _M })
-    for _, name in ipairs(DOMAINS) do
-        local ok, mod = pcall(require, "resty.ecscrm." .. name)
+    for key, modname in pairs(DOMAIN_MODULES) do
+        local ok, mod = pcall(require, modname)
         if ok and type(mod) == "table" and type(mod.new) == "function" then
-            self[name] = mod.new(self)
+            self[key] = mod.new(self)
         end
     end
     return self
