@@ -86,6 +86,7 @@ function _M.build_multipart(fields, files)
     end
 
     local function add_file(file)
+        local field_name = file.field_name or "file"
         local name = file.name or "file"
         local content_type = file.content_type or "application/octet-stream"
         local content = file.content
@@ -99,7 +100,7 @@ function _M.build_multipart(fields, files)
         end
         assert(content ~= nil, "upload file requires content or path")
         parts[#parts + 1] = "--" .. boundary .. "\r\n"
-        parts[#parts + 1] = 'Content-Disposition: form-data; name="file"; filename="'
+        parts[#parts + 1] = 'Content-Disposition: form-data; name="' .. field_name .. '"; filename="'
             .. name .. '"\r\n'
         parts[#parts + 1] = "Content-Type: " .. content_type .. "\r\n\r\n"
         parts[#parts + 1] = content .. "\r\n"

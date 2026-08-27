@@ -131,6 +131,7 @@ client.callback:handle()
 | `client.tag` | 客户标签 | `update` `delete_crm_labels` `update_label_group_name` |
 | `client.lead` | 线索 | `import` `get_custom_field` |
 | `client.ai` | AI 相关 | `upload_analysis` `analysis_page_list` |
+| `client.order` | 订单&产品 | `add_sales` `update_sales` `update_status` `get_sales` `get_sales_detail` `get_sales_field_mapping` `delete_sales_by_ids` `add_product` `update_product` `get_product_list` `add_payment_record` `edit_payment_record` `add_payment_plan` `update_payment_plan` `get_payment_plan_list` `save_return` `upload`（附件 multipart）... |
 
 接口端点与入参细节见 [docs/api-map.md](docs/api-map.md) 与 [docs/raw/](docs/raw/)（官方文档原文）。
 

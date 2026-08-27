@@ -8,7 +8,7 @@
 local request = require "resty.ecscrm.request"
 
 local _M = {
-    _VERSION = "0.1.0",
+    _VERSION = "0.2.0",
     _NAME = "lua-resty-ecscrm",
     _DESCRIPTION = "EC Open API v2 client for OpenResty",
 }
@@ -28,6 +28,7 @@ local DOMAIN_MODULES = {
     tag      = "resty.ecscrm.tag",
     lead     = "resty.ecscrm.lead",
     ai       = "resty.ecscrm.ai",
+    order    = "resty.ecscrm.order",
 }
 
 --- 校验配置
