@@ -1,9 +1,9 @@
 package = "lua-resty-ecscrm"
-version = "0.2.0-1"
+version = "0.3.0-1"
 
 source = {
     url = "git+https://github.com/ecscrm/lua-resty-ecscrm.git",
-    tag = "v0.2.0",
+    tag = "v0.3.0",
 }
 
 description = {
@@ -57,5 +57,6 @@ build = {
         ["resty.ecscrm.lead"] = "lib/resty/ecscrm/lead.lua",
         ["resty.ecscrm.ai"] = "lib/resty/ecscrm/ai.lua",
         ["resty.ecscrm.order"] = "lib/resty/ecscrm/order.lua",
+        ["resty.ecscrm.fields"] = "lib/resty/ecscrm/fields.lua",
     },
 }

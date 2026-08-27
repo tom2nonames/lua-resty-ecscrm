@@ -2,6 +2,8 @@
 -- 文档: https://open.workec.com/newdoc/（接口文档 / 10. 订单&产品）
 local _M = {}
 
+local fields = require "resty.ecscrm.fields"
+
 function _M.new(client)
     return setmetatable({ _client = client }, { __index = _M })
 end
@@ -37,12 +39,16 @@ end
 
 --- 查询订单列表
 function _M.get_sales(self, params, opts)
-    return self._client:request("POST", "/v2/sales/getSales", params, opts)
+    local data, err = self._client:request("POST", "/v2/sales/getSales", params, opts)
+    data = fields.maybe_adapt(self._client, "order", data)
+    return data, err
 end
 
 --- 查询订单详情
 function _M.get_sales_detail(self, params, opts)
-    return self._client:request("POST", "/v2/sales/getSalesDetail", params, opts)
+    local data, err = self._client:request("POST", "/v2/sales/getSalesDetail", params, opts)
+    data = fields.maybe_adapt(self._client, "order", data)
+    return data, err
 end
 
 --- 获取订单字段信息
@@ -62,7 +68,9 @@ end
 
 --- 查询订单产品详情
 function _M.get_products_detail(self, params, opts)
-    return self._client:request("POST", "/v2/sales/getProductsDetail", params, opts)
+    local data, err = self._client:request("POST", "/v2/sales/getProductsDetail", params, opts)
+    data = fields.maybe_adapt(self._client, "order", data)
+    return data, err
 end
 
 --- 获取订单附件
@@ -106,7 +114,9 @@ end
 
 --- 分页获取产品源数据
 function _M.get_product_list(self, params, opts)
-    return self._client:request("POST", "/v2/sales/getProductList", params, opts)
+    local data, err = self._client:request("POST", "/v2/sales/getProductList", params, opts)
+    data = fields.maybe_adapt(self._client, "product", data)
+    return data, err
 end
 
 --- 获取产品分组

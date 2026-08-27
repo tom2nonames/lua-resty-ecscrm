@@ -135,6 +135,25 @@ client.callback:handle()
 
 接口端点与入参细节见 [docs/api-map.md](docs/api-map.md) 与 [docs/raw/](docs/raw/)（官方文档原文）。
 
+## 自定义字段自动适配
+
+读接口（客户/企业联系人/订单/产品列表与详情）返回的 `fieldInfos`/`fields` 默认**自动适配**为结构化数据，无需手工解析。库会按模块自动拉取并缓存字段定义（`getFieldMapping` 等，TTL 默认 10 分钟，`config.defs_ttl` 可调）：
+
+```lua
+local data = client.customer:query_list({ pageNo = 1 })
+local fi = data.customerInfoList[1].fieldInfos   -- 富记录数组，可用 fieldId 索引
+
+fi[81344061].value  -- 单选 -> { option_id=1709262, option_name="是" }
+fi[81375932].value  -- 货币 -> { currency_code=1, currency="CNY", amount=10000 }
+fi[81375945].value  -- 复选 -> { {option_id, option_name}, ... }
+fi[81344225].value  -- 手机 -> { country_code="+86", number="13510472126" }
+fi[81375936].value  -- 级联 -> { ids={1810828,1810829}, names={"中国","广东"} }
+fi[81376999].value  -- 数值 -> 42（number）
+-- 其余类型（文本/时间/邮箱/微信/超链接等）原样返回字符串
+```
+
+每条记录含 `field_id` / `field_name` / `field_type` / `value`（结构化）/ `raw`（原始值）。多级联动的名称解析自动拉取 `getCasCadeFieldMapping`。关闭方式：`config.adapt_fields = false`；字段定义拉取失败时**原样返回**（fail-open，不影响读取）。级联字段接口也可手动调用：`client.cfg:get_cas_cade_field_mapping()`。
+
 ## 错误处理
 
 所有接口返回 `(data, err)`；成功时 `err == nil`，失败时 `err` 为 `EcError`：

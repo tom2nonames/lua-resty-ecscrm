@@ -41,4 +41,9 @@ function _M.get_label_info(self, params, opts)
     return self._client:request("GET", "/v2/config/getLabelInfo", params, opts)
 end
 
+--- 获取级联字段信息（多级联动自定义字段的选项层级）
+function _M.get_cas_cade_field_mapping(self, params, opts)
+    return self._client:request("POST", "/v2/customer/getCasCadeFieldMapping", params, opts)
+end
+
 return _M

@@ -69,6 +69,7 @@ describe("config domain", function()
     assert_endpoint(c, calls, "cfg", "get_stages", "/v2/config/getStages")
     assert_endpoint(c, calls, "cfg", "get_channel_source", "/v2/customer/getChannelSource")
     assert_endpoint(c, calls, "cfg", "get_label_info", "/v2/config/getLabelInfo")
+    assert_endpoint(c, calls, "cfg", "get_cas_cade_field_mapping", "/v2/customer/getCasCadeFieldMapping")
   end)
 end)
 

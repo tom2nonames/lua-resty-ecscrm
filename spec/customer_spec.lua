@@ -18,7 +18,7 @@ local function client()
   local mock, calls = make_mock()
   local c = ecscrm.new({
     corp_id = 10001, app_id = "test_app", app_secret = "test_secret",
-    rate_limit = false, now_fn = function() return 1718888888888 end,
+    rate_limit = false, adapt_fields = false, now_fn = function() return 1718888888888 end,
     httpc = mock,
   })
   return c, calls
@@ -103,7 +103,7 @@ describe("customer domain", function()
     local mock, calls = make_mock()
     local c = ecscrm.new({
       corp_id = 10001, app_id = "test_app", app_secret = "test_secret",
-      rate_limit = false, now_fn = function() return 1718888888888 end, httpc = mock,
+      rate_limit = false, adapt_fields = false, now_fn = function() return 1718888888888 end, httpc = mock,
       aes_key = "cbfc354f946317573f50d08a93123dfb",
     })
     c.customer:get_repeat_mobile({ mobile = "18230520000" }, { aes = true })

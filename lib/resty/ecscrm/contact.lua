@@ -2,6 +2,8 @@
 -- 文档: https://open.workec.com/newdoc/（接口文档 / 12. 企业联系人）
 local _M = {}
 
+local fields = require "resty.ecscrm.fields"
+
 function _M.new(client)
     return setmetatable({ _client = client }, { __index = _M })
 end
@@ -25,7 +27,9 @@ end
 
 --- 查询企业联系人
 function _M.list(self, params, opts)
-    return self._client:request("POST", "/v2/contactbook/list", params, opts)
+    local data, err = self._client:request("POST", "/v2/contactbook/list", params, opts)
+    data = fields.maybe_adapt(self._client, "contact", data)
+    return data, err
 end
 
 return _M

@@ -3,6 +3,8 @@
 -- 文档: https://open.workec.com/newdoc/（接口文档 / 1. 客户修改&创建、2. 客户查询）
 local _M = {}
 
+local fields = require "resty.ecscrm.fields"
+
 function _M.new(client)
     return setmetatable({ _client = client }, { __index = _M })
 end
@@ -78,27 +80,37 @@ end
 --- 客户列表查询（功能最全，推荐）
 -- 入参见文档: pageNo/pageSize/includes/step/labelIds/followUserId/optType/orderBy 等
 function _M.query_list(self, params, opts)
-    return self._client:request("POST", "/v2/customer/queryList", params, opts)
+    local data, err = self._client:request("POST", "/v2/customer/queryList", params, opts)
+    data = fields.maybe_adapt(self._client, "customer", data)
+    return data, err
 end
 
 --- 分页查询客户信息（旧查询接口）
 function _M.query(self, params, opts)
-    return self._client:request("POST", "/v2/customer/query", params, opts)
+    local data, err = self._client:request("POST", "/v2/customer/query", params, opts)
+    data = fields.maybe_adapt(self._client, "customer", data)
+    return data, err
 end
 
 --- 批量查询客户信息（crmIds 获取客户详情）
 function _M.precise_query(self, params, opts)
-    return self._client:request("POST", "/v2/customer/preciseQuery", params, opts)
+    local data, err = self._client:request("POST", "/v2/customer/preciseQuery", params, opts)
+    data = fields.maybe_adapt(self._client, "customer", data)
+    return data, err
 end
 
 --- 导出客户（全量导出，需带 crmId 排序与 sort 参数，分页拉取）
 function _M.export_customer(self, params, opts)
-    return self._client:request("POST", "/v2/customer/queryCustomer", params, opts)
+    local data, err = self._client:request("POST", "/v2/customer/queryCustomer", params, opts)
+    data = fields.maybe_adapt(self._client, "customer", data)
+    return data, err
 end
 
 --- 手机查询客户（查重，速度快；支持 AES 加密）
 function _M.query_exist(self, params, opts)
-    return self._client:request("POST", "/v2/customer/queryExist", params, opts)
+    local data, err = self._client:request("POST", "/v2/customer/queryExist", params, opts)
+    data = fields.maybe_adapt(self._client, "customer", data)
+    return data, err
 end
 
 --- AES 加密号码查重（手机）

@@ -19,7 +19,7 @@ local function client()
   local mock, calls = make_mock()
   local c = ecscrm.new({
     corp_id = 10001, app_id = "test_app", app_secret = "test_secret",
-    rate_limit = false, now_fn = function() return 1718888888888 end, httpc = mock,
+    rate_limit = false, adapt_fields = false, now_fn = function() return 1718888888888 end, httpc = mock,
   })
   return c, calls
 end
