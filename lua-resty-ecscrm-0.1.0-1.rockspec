@@ -44,5 +44,11 @@ build = {
         ["resty.ecscrm.rate_limit"] = "lib/resty/ecscrm/rate_limit.lua",
         ["resty.ecscrm.request"] = "lib/resty/ecscrm/request.lua",
         ["resty.ecscrm.customer"] = "lib/resty/ecscrm/customer.lua",
+        ["resty.ecscrm.contact"] = "lib/resty/ecscrm/contact.lua",
+        ["resty.ecscrm.track"] = "lib/resty/ecscrm/track.lua",
+        ["resty.ecscrm.task"] = "lib/resty/ecscrm/task.lua",
+        ["resty.ecscrm.push"] = "lib/resty/ecscrm/push.lua",
+        ["resty.ecscrm.callback"] = "lib/resty/ecscrm/callback.lua",
+        ["resty.ecscrm.sign_sha256"] = "lib/resty/ecscrm/sign_sha256.lua",
     },
 }
