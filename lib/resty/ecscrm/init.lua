@@ -8,7 +8,7 @@
 local request = require "resty.ecscrm.request"
 
 local _M = {
-    _VERSION = "0.3.0",
+    _VERSION = "0.4.0",
     _NAME = "lua-resty-ecscrm",
     _DESCRIPTION = "EC Open API v2 client for OpenResty",
 }
@@ -53,6 +53,14 @@ local function validate_config(config)
         assert(#config.aes_key == 16 or #config.aes_key == 24 or #config.aes_key == 32,
             "config.aes_key must be 16/24/32 bytes")
     end
+    if config.field_key_loader ~= nil then
+        assert(type(config.field_key_loader) == "function",
+            "config.field_key_loader must be a function(client)")
+    end
+    if config.field_key_refresh ~= nil then
+        assert(type(config.field_key_refresh) == "number" and config.field_key_refresh > 0,
+            "config.field_key_refresh must be a positive number (seconds)")
+    end
 end
 
 --- 创建客户端实例
@@ -67,7 +75,12 @@ end
 --   max_retries: 最大重试次数，默认 2
 --   retry_reads: 读接口默认是否重试，默认 true
 --   rate_limit: 客户端限流守卫开关，默认 true
---   aes_key: AES 加密密钥（16 字节，向官方申请），用于 X-Ec-Encryption-Type
+--   aes_key: AES 加密密钥（16/24/32 字节，向官方申请），用于 X-Ec-Encryption-Type
+--   adapt_fields: 读接口自定义字段自动适配开关，默认 true（false 关闭）
+--   defs_ttl: 字段定义缓存时长毫秒，默认 600000（10 分钟）
+--   field_key_loader: function(client) 自定义字段键映射加载函数，
+--     返回 {customer={fieldId=业务键}, contact=..., order=..., product=...} 或 flat {fieldId=业务键}
+--   field_key_refresh: 字段键映射刷新频率（秒），默认 300
 --   httpc: 注入 HTTP 客户端（测试用）
 --   now_fn: 注入时间函数（测试用）
 --   limit_dict: 注入限流 shared dict（测试用）

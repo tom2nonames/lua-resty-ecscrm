@@ -54,7 +54,11 @@ local DEF_ENDPOINTS = {
 local CONTAINER_KEYS = { "fieldInfos", "fields", "customFields" }
 local LIST_KEYS = { "list", "customerInfoList", "rows", "records" }
 
-local DEFAULT_TTL = 600 * 1000  -- 字段定义缓存 10 分钟
+local DEFAULT_TTL = 600 * 1000    -- 字段定义缓存 10 分钟
+local DEFAULT_KEY_REFRESH = 300   -- 字段键映射刷新频率（秒）
+
+--- 自定义字段键映射涉及的模块（flat 映射时统一应用）
+local ALL_KINDS = { "customer", "contact", "order", "product", "lead" }
 
 --- 规范化字段定义列表 -> { [fieldId]=定义 }
 -- 定义条目字段: fieldId, fieldName, filedType/fieldType, fieldParam=[{paramId,paramName,paramSort}]
@@ -190,12 +194,76 @@ function _M.adapt_value(def, raw, cascade_names)
     return raw
 end
 
+--- 规范化字段键映射（key/value 均转字符串）
+-- @param map table { [fieldId] = 业务键 }
+-- @return table { [tostring(fieldId)] = tostring(业务键) }
+function _M.normalize_key_map(map)
+    local out = {}
+    if type(map) ~= "table" then return out end
+    for k, v in pairs(map) do
+        out[tostring(k)] = tostring(v)
+    end
+    return out
+end
+
+--- 获取（按频率缓存）自定义字段键映射
+-- 通过 config.field_key_loader（自定义函数）拉取，在指定频率内只拉取一次并缓存。
+-- loader 返回两种形态:
+--   1) 分模块: { customer={[fieldId]=键}, contact={...}, order={...}, product={...} }
+--   2) flat:   { [fieldId]=键 }（应用于所有模块）
+-- loader 失败时不缓存结果，但记录尝试时间，按刷新频率重试（避免打爆自定义源）。
+-- @param client table
+-- @param kind string customer|contact|order|product|lead
+-- @return table|nil 该模块的 { [fieldId]=业务键 } 映射（未配置 loader 时为 nil）
+function _M.get_field_keys(client, kind)
+    local loader = client.config.field_key_loader
+    if type(loader) ~= "function" then return nil end
+
+    local refresh = client.config.field_key_refresh or DEFAULT_KEY_REFRESH
+    local cache = client._field_keys_cache
+    if not cache then
+        cache = {}
+        client._field_keys_cache = cache
+    end
+
+    local now_s = util.now_ms(client) / 1000
+    if cache.last_attempt and (now_s - cache.last_attempt) < refresh then
+        return cache.data and cache.data[kind]
+    end
+    cache.last_attempt = now_s
+
+    local ok, data = pcall(loader, client)
+    if not ok or type(data) ~= "table" then
+        cache.data = nil
+        ngx.log(ngx.WARN, "ecscrm: field_key_loader failed: ", tostring(data))
+        return nil
+    end
+
+    local normalized = {}
+    local per_module = data.customer or data.contact or data.order or data.product
+    if per_module then
+        for mod, map in pairs(data) do
+            if type(map) == "table" then
+                normalized[mod] = _M.normalize_key_map(map)
+            end
+        end
+    else
+        local flat = _M.normalize_key_map(data)
+        for _, mod in ipairs(ALL_KINDS) do
+            normalized[mod] = flat
+        end
+    end
+    cache.data = normalized
+    return cache.data[kind]
+end
+
 --- 适配字段容器（fieldInfos/fields/customFields）
 -- 输入两种形态:
 --   map:  { [fieldId] = 值 }
 --   array: [ {fieldId: 值}, {fieldId: 值}, ... ]（客户 fieldInfos 的形态）
--- 输出: 富记录数组（ipairs 可遍历），同时支持按 fieldId（数字或字符串键）直接索引
-function _M.adapt_container(container, defs, cascade_names)
+-- 输出: 富记录数组（ipairs 可遍历），同时支持按 fieldId 或业务键（field_key）索引
+-- @param field_keys table|nil 键映射 { [fieldId]=业务键 }
+function _M.adapt_container(container, defs, cascade_names, field_keys)
     if type(container) ~= "table" then return container end
     if next(container) == nil then return container end
 
@@ -226,8 +294,10 @@ function _M.adapt_container(container, defs, cascade_names)
     local records = {}
     for fid, raw in pairs(raw_map) do
         local def = defs and defs[fid]
+        local mapped = field_keys and field_keys[fid]
         records[#records + 1] = {
             field_id   = tonumber(fid) or fid,
+            field_key  = mapped or fid,  -- 业务键（自定义映射；无映射时用原始 fieldId）
             field_name = def and def.field_name or "",
             field_type = def and def.field_type,
             value      = _M.adapt_value(def, raw, cascade_names),
@@ -239,6 +309,9 @@ function _M.adapt_container(container, defs, cascade_names)
         out[#out + 1] = r
         out[r.field_id] = r
         out[tostring(r.field_id)] = r
+        if r.field_key then
+            out[r.field_key] = r
+        end
     end
     return out
 end
@@ -305,6 +378,9 @@ function _M.maybe_adapt(client, kind, data)
     local ok, defs = _M.get_defs(client, kind)
     if not ok then return data end
 
+    -- 自定义字段键映射（config.field_key_loader 按频率缓存）
+    local field_keys = _M.get_field_keys(client, kind)
+
     local cascade_names
     if _M.needs_cascade(defs) then
         local ok2, _, names = _M.get_defs(client, "cascade")
@@ -333,7 +409,7 @@ function _M.maybe_adapt(client, kind, data)
         if type(record) == "table" then
             for _, key in ipairs(CONTAINER_KEYS) do
                 if type(record[key]) == "table" then
-                    record[key] = _M.adapt_container(record[key], defs, cascade_names)
+                    record[key] = _M.adapt_container(record[key], defs, cascade_names, field_keys)
                 end
             end
         end

@@ -152,7 +152,39 @@ fi[81376999].value  -- 数值 -> 42（number）
 -- 其余类型（文本/时间/邮箱/微信/超链接等）原样返回字符串
 ```
 
-每条记录含 `field_id` / `field_name` / `field_type` / `value`（结构化）/ `raw`（原始值）。多级联动的名称解析自动拉取 `getCasCadeFieldMapping`。关闭方式：`config.adapt_fields = false`；字段定义拉取失败时**原样返回**（fail-open，不影响读取）。级联字段接口也可手动调用：`client.cfg:get_cas_cade_field_mapping()`。
+每条记录含 `field_id` / `field_key` / `field_name` / `field_type` / `value`（结构化）/ `raw`（原始值）。多级联动的名称解析自动拉取 `getCasCadeFieldMapping`。关闭方式：`config.adapt_fields = false`；字段定义拉取失败时**原样返回**（fail-open，不影响读取）。级联字段接口也可手动调用：`client.cfg:get_cas_cade_field_mapping()`。
+
+### 自定义字段键映射（field_key_loader）
+
+如果要把输出里的字段键（fieldId）转成你自己的业务键，通过 config 绑定的自定义函数实现，按指定频率拉取并缓存，转换时自动使用：
+
+```lua
+local client = ecscrm.new({
+    corp_id = ..., app_id = ..., app_secret = ...,
+    field_key_loader = function(c)
+        -- 拉取客户/联系人/订单/产品的字段键匹配关系并返回（可分模块或 flat）
+        return {
+            customer = { [81344061] = "vip_flag", [81375932] = "deal_amount" },
+            contact  = { [81344061] = "contact_vip" },
+            order    = { [81375932] = "order_amount" },
+            product  = { [81375932] = "product_amount" },
+        }
+        -- 或 flat（应用于所有模块）: return { [81344061] = "vip_flag" }
+    end,
+    field_key_refresh = 300,  -- 秒；默认 300，窗口内只拉取一次并缓存
+})
+```
+
+转换后每条记录带 `field_key`（业务键，未映射时回退为原始 fieldId），且容器支持用业务键直接索引：
+
+```lua
+local fi = data.customerInfoList[1].fieldInfos
+fi.vip_flag.value.option_name   -- "是"
+fi.deal_amount.value.amount     -- 10000
+fi[81344061].field_key          -- "vip_flag"
+```
+
+loader 失败时不缓存、按刷新频率重试，不影响读取（fail-open）。
 
 ## 错误处理
 
