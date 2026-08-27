@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenResty
+        run: |
+          wget -qO - https://openresty.org/package/pubkey.gpg | sudo apt-key add -
+          sudo apt-get update
+          sudo apt-get install -y openresty openresty-resty luarocks
+          export PATH=/usr/local/openresty/bin:$PATH
+
+      - name: Install Lua deps
+        run: |
+          export PATH=/usr/local/openresty/bin:$PATH
+          luarocks install lua-resty-http 0.17.2
+          luarocks install lua-resty-string
+          luarocks install busted
+
+      - name: Install Test::Nginx (perl)
+        run: |
+          sudo cpanm --notest Test::Nginx::Socket || sudo apt-get install -y libtest-nginx-perl
+
+      - name: Unit tests (busted)
+        run: |
+          export PATH=/usr/local/openresty/bin:$PATH
+          make unit
+
+      - name: Integration tests (Test::Nginx)
+        run: |
+          export PATH=/usr/local/openresty/bin:$PATH
+          make integration

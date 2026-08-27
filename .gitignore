@@ -1,0 +1,10 @@
+*.rock
+*.src.rock
+*.zip
+luacov.*.out
+luacov.report.out
+.busted
+t/servroot/
+t/nginx.pid
+t/logs/
+.DS_Store
