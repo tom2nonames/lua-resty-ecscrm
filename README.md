@@ -1,0 +1,173 @@
+# lua-resty-ecscrm
+
+基于 [OpenResty](https://openresty.org) 的 **EC（亿客 CRM）开放平台 API v2** 调用库。
+以 cosocket 非阻塞方式调用 [EC Open API](https://open.workec.com/newdoc/)，并提供主动推送接收端。
+
+## 特性
+
+- **三种认证模式**：标准签名（`X-Ec-Sign`，MD5）/ 第三方 Token 签名 / 直接 Token（`X-Ec-Third-Token`）
+- **签名自动生成**：毫秒时间戳 + 大写 MD5，签名有效期处理（1008 自动重签重发）
+- **AES 加密传输**：`X-Ec-Encryption-Type: AES`（AES-128/192/256-ECB + Base64，自动按密钥长度选择）
+- **客户端限流守卫**：300 次/分、单接口 5 万/天、总量 20 万/天、3 秒同参去重（shared dict，本地拦截）
+- **重试**：429/1001/1012 指数退避；读接口默认重试、写接口默认不重试（可配置）
+- **统一错误模型**：`EcError { code, msg, http_status, err_type, retryable, rate_limited }`，错误码表从官方文档提取
+- **业务域模块**：客户 / 企业联系人 / 沟通轨迹 / 异步任务 / 推送 / 组织架构 / 配置 / 统计 / 标签 / 线索 / AI
+- **主动推送接收端**：MD5/SHA256 双验签、时间戳窗口、按 type 分发、5 秒内应答、大 Body（type=203 talkInfo >10KB）文件回退读取
+
+## 依赖
+
+- OpenResty ≥ 1.19（LuaJIT 2.1）
+- `lua-resty-http` 0.17.x
+- `lua-resty-string` ≥ 0.13（AES/SHA256）
+
+## 安装
+
+```bash
+# luarocks
+luarocks install lua-resty-ecscrm
+
+# 或直接 clone 后设置 LUA_PATH 指向 lib/
+git clone https://github.com/ecscrm/lua-resty-ecscrm.git
+# export LUA_PATH="$PWD/lua-resty-ecscrm/lib/?.lua;$PWD/lua-resty-ecscrm/lib/?/init.lua;;"
+```
+
+## 快速上手
+
+```lua
+-- nginx.conf 需要: lua_shared_dict ecscrm_limits 10m;
+local ecscrm = require "resty.ecscrm"
+
+local client = ecscrm.new({
+    corp_id   = 10001,          -- 企业管理后台-应用互联获取
+    app_id    = "your_app_id",
+    app_secret = "your_app_secret",
+    -- 可选
+    -- auth_mode = "sign",      -- sign | token_sign | token
+    -- token    = "...",        -- token_sign / token 模式必填
+    -- aes_key  = "...",        -- 16/24/32 字节，启用 AES 加密传输
+    -- base_url = "https://open.workec.com",
+    -- timeout  = 10000,
+})
+
+-- 客户列表查询
+local data, err = client.customer:query_list({
+    pageNo = 1, pageSize = 50,
+    includes = { "name", "mobile", "crmId" },
+    step = { 1, 2 },
+})
+if err then
+    ngx.log(ngx.ERR, "query failed: ", err.code, " ", err.msg)
+    return
+end
+ngx.say(data.pageInfo.total)
+
+-- 新增客户（AES 加密传输）
+local data, err = client.customer:add_customer({
+    optUserId = 7689179,
+    list = { { name = "张三", mobile = "13510472121" } },
+}, { aes = true })
+
+-- 企业联系人
+client.contact:add({ optUserId = 1, crmId = 123, crmContactBookVO = { name = "李四" } })
+
+-- 异步任务：创建 → 轮询
+local task = client.task:create({ type = 1, ... })
+local result = client.task:wait_task(task.taskId, { timeout = 300 })
+-- result.file 为导出文件路径
+
+-- 配置类查询（client.cfg，避免与客户端设置字段冲突）
+client.cfg:get_stages()
+```
+
+## 主动推送接收端
+
+```lua
+-- nginx.conf:
+--   location = /push {
+--       content_by_lua_block { ... 见下 ... }
+--   }
+local ecscrm = require "resty.ecscrm"
+
+local client = ecscrm.new({ corp_id = ..., app_id = ..., app_secret = ... })
+
+-- 注册处理器（可按类型注册，或 "*" 全量）
+client.callback:on(ecscrm.enums.PUSH_TYPE.ADD_CUSTOMER, function(body)
+    -- body: {corpId, userId, crmId, time, type, data}
+    -- 落库处理...
+    return true                     -- 返回 false 表示处理失败（EC 将记为推送失败）
+end)
+client.callback:on({ 201, 202 }, function(body)  -- 通话记录
+    return true
+end)
+client.callback:on(203, function(body)           -- AI 外呼（talkInfo 对话记录）
+    local talk = body.data.talkInfo
+    return true
+end)
+
+-- 处理推送（自动验签 + 分发 + 应答；5 秒内返回 HTTP 200）
+client.callback:handle()
+```
+
+验签说明：
+- 旧版 `X-Ec-Sign`：MD5，算法与调用侧签名一致（自动验证）
+- 新版 `Ec-Access-Sign`：SHA256，文档未给出算法细节，内置实现与 MD5 同构
+  （`sha256("appId=..&appSecret=..&timeStamp=..").upper()`），
+  如官方算法不同，可用 `config.sha256_verify = function(sign, ts, cfg) ... end` 覆盖
+- 时间戳窗口默认 ±30 秒，可用 `config.push_skew_ms` 调整
+
+## 业务域速查
+
+| client 属性 | 域 | 代表方法 |
+| :--- | :--- | :--- |
+| `client.customer` | 客户 | `add_customer` `update_customer` `batch_update_customer` `combine_customer` `abandon_customer` `change_follow_user` `update_step` `query_list` `query` `precise_query` `export_customer` `query_exist` `get_repeat_mobile` `check_repeat_number` `query_label` `get_customer_group` `upload_file` `file_list` `folder_list` |
+| `client.contact` | 企业联系人 | `add` `delete` `update` `list` |
+| `client.track` | 沟通记录&轨迹 | `get_trajectory` `add_tel_record` `tel_record_history_query` `call` `get_free_status_uid` `add_api_tel_record` `get_tel_voice` |
+| `client.task` | 异步任务 | `create` `query` `wait_task` |
+| `client.push` | 推送通知 | `send_notice` `query_api_push` `query_api_push_range` |
+| `client.callback` | 推送接收 | `on` `verify` `handle` |
+| `client.org` | 架构和权限 | `struct_info` `role_*` `user_*` `dept_*` |
+| `client.cfg` | 配置相关 | `get_stages` `get_field_mapping` `get_pubic_pond` `get_channel_source` `get_label_info` ... |
+| `client.stat` | 统计 | `phone_digital` `tag_digital` `step_count` `select_*` ... |
+| `client.tag` | 客户标签 | `update` `delete_crm_labels` `update_label_group_name` |
+| `client.lead` | 线索 | `import` `get_custom_field` |
+| `client.ai` | AI 相关 | `upload_analysis` `analysis_page_list` |
+
+接口端点与入参细节见 [docs/api-map.md](docs/api-map.md) 与 [docs/raw/](docs/raw/)（官方文档原文）。
+
+## 错误处理
+
+所有接口返回 `(data, err)`；成功时 `err == nil`，失败时 `err` 为 `EcError`：
+
+```lua
+err = {
+    code = 1006,          -- 业务码（负数=本地错误，如 -11 网络失败）
+    msg  = "签名错误",     -- 错误消息
+    http_status = 200,    -- HTTP 状态码
+    err_type = "auth",    -- ok | auth | rate_limit | param | business | network | protocol
+    retryable = false,    -- 是否可安全重试
+    rate_limited = false, -- 是否限流
+}
+```
+
+常用业务码：200 成功 / 1001 繁忙 / 1006 签名错误 / 1008 签名过期 / 1010-1013 限流 / 3001 手机号重复。
+完整码表见 `lib/resty/ecscrm/errors.lua`。
+
+## 测试
+
+```bash
+make test          # 单元 + 集成
+make unit          # busted 单元/契约测试（resty 环境下运行）
+make integration   # Test::Nginx 集成测试（真实 OpenResty + mock EC 上游）
+```
+
+## 文档
+
+- 官方开放平台文档：https://open.workec.com/newdoc/
+- 签名算法：[EC API 认证对接指引](https://open.workec.com/newdoc/doc/1hzrmo5Kq)
+- 接口限流：[限流说明](https://open.workec.com/newdoc/doc/1hzd6vTRQ)
+- 主动推送：[推送文档](https://open.workec.com/newdoc/doc/1jTSbKY3c) / [回调说明](https://open.workec.com/newdoc/doc/30ksnVNELb)
+- 查询主动推送：[getApiPush](https://open.workec.com/newdoc/doc/2UCZAFYjQr)
+
+## 许可
+
+Apache-2.0
