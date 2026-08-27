@@ -43,5 +43,6 @@ build = {
         ["resty.ecscrm.enums"] = "lib/resty/ecscrm/enums.lua",
         ["resty.ecscrm.rate_limit"] = "lib/resty/ecscrm/rate_limit.lua",
         ["resty.ecscrm.request"] = "lib/resty/ecscrm/request.lua",
+        ["resty.ecscrm.customer"] = "lib/resty/ecscrm/customer.lua",
     },
 }

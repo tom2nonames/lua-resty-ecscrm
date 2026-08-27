@@ -69,4 +69,57 @@ function _M.is_empty(t)
     return not t or next(t) == nil
 end
 
+--- 构造 multipart/form-data 请求体
+-- @param fields table 表单字段（string/number 值）
+-- @param files table 文件列表，元素为
+--   {name=文件名, content=文件内容字符串, content_type=?} 或 {path=本地文件路径}
+-- @return string body, string content_type（含 boundary）
+function _M.build_multipart(fields, files)
+    local pid = ngx.worker and ngx.worker.pid and ngx.worker.pid() or 0
+    local boundary = "----ecscrm" .. tostring(math.floor(ngx.now() * 1000)) .. tostring(pid)
+    local parts = {}
+
+    local function add_field(name, value)
+        parts[#parts + 1] = "--" .. boundary .. "\r\n"
+        parts[#parts + 1] = 'Content-Disposition: form-data; name="' .. name .. '"\r\n\r\n'
+        parts[#parts + 1] = tostring(value) .. "\r\n"
+    end
+
+    local function add_file(file)
+        local name = file.name or "file"
+        local content_type = file.content_type or "application/octet-stream"
+        local content = file.content
+        if not content and file.path then
+            local f, err = io.open(file.path, "rb")
+            if not f then
+                error("cannot read upload file " .. tostring(file.path) .. ": " .. tostring(err))
+            end
+            content = f:read("*a")
+            f:close()
+        end
+        assert(content ~= nil, "upload file requires content or path")
+        parts[#parts + 1] = "--" .. boundary .. "\r\n"
+        parts[#parts + 1] = 'Content-Disposition: form-data; name="file"; filename="'
+            .. name .. '"\r\n'
+        parts[#parts + 1] = "Content-Type: " .. content_type .. "\r\n\r\n"
+        parts[#parts + 1] = content .. "\r\n"
+    end
+
+    if fields then
+        for k, v in pairs(fields) do
+            if v ~= nil then
+                add_field(k, v)
+            end
+        end
+    end
+    if files then
+        for _, f in ipairs(files) do
+            add_file(f)
+        end
+    end
+    parts[#parts + 1] = "--" .. boundary .. "--\r\n"
+
+    return table.concat(parts), "multipart/form-data; boundary=" .. boundary
+end
+
 return _M
