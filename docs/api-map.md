@@ -7,34 +7,34 @@
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 入门指引 | GLhMVXoIv | `（富文本/未提取）` | post | [raw](docs/raw/008-入门指引-GLhMVXoIv.md) |
-| 接口功能导航 | 1hwzdfXa0 | `（富文本/未提取）` | post | [raw](docs/raw/012-接口功能导航-1hwzdfXa0.md) |
-| 更变记录 | 1ht96Bx8a | `（富文本/未提取）` | post | [raw](docs/raw/011-更变记录-1ht96Bx8a.md) |
+| 入门指引 | GLhMVXoIv | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-入门指引-GLhMVXoIv.md) |
+| 接口功能导航 | 1hwzdfXa0 | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-接口功能导航-1hwzdfXa0.md) |
+| 更变记录 | 1ht96Bx8a | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-更变记录-1ht96Bx8a.md) |
 | 简介 | GLh4YsMiq | `https://open.workec.com/v2/customer/addCustomer` | post | [raw](docs/raw/001-简介-GLh4YsMiq.md) |
-| 附录 | 1ic9BWUU0 | `（富文本/未提取）` | post | - |
+| 附录 | 1ic9BWUU0 | `（目录占位，无正文）` | post | - |
 
 ## 入门指引
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 1. 对接流程图 | z4SWje8Kd | `（富文本/未提取）` | post | [raw](docs/raw/002-1. 对接流程图-z4SWje8Kd.md) |
-| 2. 开通API | zKLbANsKT | `（富文本/未提取）` | post | [raw](docs/raw/003-2. 开通API-zKLbANsKT.md) |
-| 3. 接口限流 | 1hzd6vTRQ | `（富文本/未提取）` | post | [raw](docs/raw/004-3. 接口限流-1hzd6vTRQ.md) |
-| 4. 签名算法 | 1hzrmo5Kq | `（富文本/未提取）` | post | [raw](docs/raw/005-4. 签名算法-1hzrmo5Kq.md) |
-| 5. 请求头信息 | zKMGwg1NN | `（富文本/未提取）` | post | [raw](docs/raw/006-5. 请求头信息-zKMGwg1NN.md) |
-| 6. 各种ID数据获取 | 1YaGiv4l5 | `（富文本/未提取）` | post | - |
+| 1. 对接流程图 | z4SWje8Kd | `（文档类，无接口URL）` | post | [raw](docs/raw/002-1. 对接流程图-z4SWje8Kd.md) |
+| 2. 开通API | zKLbANsKT | `（文档类，无接口URL）` | post | [raw](docs/raw/003-2. 开通API-zKLbANsKT.md) |
+| 3. 接口限流 | 1hzd6vTRQ | `（文档类，无接口URL）` | post | [raw](docs/raw/004-3. 接口限流-1hzd6vTRQ.md) |
+| 4. 签名算法 | 1hzrmo5Kq | `（文档类，无接口URL）` | post | [raw](docs/raw/005-4. 签名算法-1hzrmo5Kq.md) |
+| 5. 请求头信息 | zKMGwg1NN | `（文档类，无接口URL）` | post | [raw](docs/raw/006-5. 请求头信息-zKMGwg1NN.md) |
+| 6. 各种ID数据获取 | 1YaGiv4l5 | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-6. 各种ID数据获取-1YaGiv4l5.md) |
 
 ## 更变记录 / 解决方案和更变记录
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 0.1.x | 1H868OP1o4 | `（富文本/未提取）` | post | [raw](docs/raw/009-0.1.x-1H868OP1o4.md) |
+| 0.1.x | 1H868OP1o4 | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-0.1.x-1H868OP1o4.md) |
 
 ## 更变记录
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 本期更变 | uCRYPd8of | `（富文本/未提取）` | post | [raw](docs/raw/010-本期更变-uCRYPd8of.md) |
+| 本期更变 | uCRYPd8of | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-本期更变-uCRYPd8of.md) |
 
 ## 接口文档 / 1. 客户修改 & 创建
 
@@ -42,7 +42,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 修改客户信息 | 1jxcAT6VE | `https://open.workec.com/v2/customer/updateCustomer` | post | [raw](docs/raw/014-修改客户信息-1jxcAT6VE.md) |
 | 修改客户阶段 | 24yNB7WXs | `https://open.workec.com/v2/step/update` | post | [raw](docs/raw/021-修改客户阶段-24yNB7WXs.md) |
-| 共享客户 | 1mQgECUN7Z | `（富文本/未提取）` | post | - |
+| 共享客户 | 1mQgECUN7Z | `https://open.workec.com/v2/customer/share` | post | [raw](docs/raw/rt-共享客户-1mQgECUN7Z.md) |
 | 变更跟进人 | 24xcFnhOC | `https://open.workec.com/v2/customer/change/user` | post | [raw](docs/raw/020-变更跟进人-24xcFnhOC.md) |
 | 合并客户 | 1jxPqcTZ6 | `https://open.workec.com/v2/customer/combine` | post | [raw](docs/raw/016-合并客户-1jxPqcTZ6.md) |
 | 客户-文件上传 | 1jxg5rqxY | `https://open.workec.com/v2/customer/file/upload` | post | [raw](docs/raw/017-客户-文件上传-1jxg5rqxY.md) |
@@ -62,8 +62,8 @@
 | 手机查询客户(查重) | 1Ox1UVJkkM | `https://open.workec.com/v2/customer/queryExist` | post | [raw](docs/raw/027-手机查询客户(查重)-1Ox1UVJkkM.md) |
 | 查询客户分组 | 27IS8fR7RD | `https://open.workec.com/v2/customer/getCustomerGroup` | get | [raw](docs/raw/032-查询客户分组-27IS8fR7RD.md) |
 | 查询客户标签 | 257c9oV4S | `https://open.workec.com/v2/customer/queryLabel` | post | [raw](docs/raw/023-查询客户标签-257c9oV4S.md) |
-| 获取删除客户 | 27lmGgXAvS | `（富文本/未提取）` | post | - |
-| 获取客户头像 | 1RaOk8sao | `（富文本/未提取）` | post | - |
+| 获取删除客户 | 27lmGgXAvS | `https://open.workec.com/v2/customer/delcrms` | post | [raw](docs/raw/rt-获取删除客户-27lmGgXAvS.md) |
+| 获取客户头像 | 1RaOk8sao | `https://open.workec.com/v2/customer/face` | post | [raw](docs/raw/rt-获取客户头像-1RaOk8sao.md) |
 | 重复号码校验 | 17D2E3EOOc | `https://open.workec.com/v2/customer/checkRepeatNumber` | post | [raw](docs/raw/031-重复号码校验-17D2E3EOOc.md) |
 
 ## 接口文档 / 2. 客户查询 / 旧查询接口
@@ -77,16 +77,16 @@
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 10. 订单&产品 | 24rOC1B3Q | `（富文本/未提取）` | post | - |
-| 11. 客户标签管理 | 24rYa5CFg | `（富文本/未提取）` | post | - |
-| 12. 企业联系人 | 2SJjIden66 | `（富文本/未提取）` | post | - |
-| 2. 客户查询 | 1kFJtcYOe | `（富文本/未提取）` | post | [raw](docs/raw/035-2. 客户查询-1kFJtcYOe.md) |
-| 3. 统一查询接口 | 17I0lH37oH | `（富文本/未提取）` | post | - |
-| 5. 架构和权限 | 24lo00P8W | `（富文本/未提取）` | post | - |
-| 6. 异步任务接口 | 24pUAZJgq | `（富文本/未提取）` | post | - |
-| 7. 配置相关接口 | 24pyuWsKi | `（富文本/未提取）` | post | - |
-| 8. 统计相关接口 | 24qbIOnom | `（富文本/未提取）` | post | - |
-| 9. 销售计划 | 24rDKKxIG | `（富文本/未提取）` | post | - |
+| 10. 订单&产品 | 24rOC1B3Q | `（目录占位，无正文）` | post | - |
+| 11. 客户标签管理 | 24rYa5CFg | `（目录占位，无正文）` | post | - |
+| 12. 企业联系人 | 2SJjIden66 | `（目录占位，无正文）` | post | - |
+| 2. 客户查询 | 1kFJtcYOe | `（文档类，无接口URL）` | post | [raw](docs/raw/035-2. 客户查询-1kFJtcYOe.md) |
+| 3. 统一查询接口 | 17I0lH37oH | `（目录占位，无正文）` | post | - |
+| 5. 架构和权限 | 24lo00P8W | `（目录占位，无正文）` | post | - |
+| 6. 异步任务接口 | 24pUAZJgq | `（目录占位，无正文）` | post | - |
+| 7. 配置相关接口 | 24pyuWsKi | `（目录占位，无正文）` | post | - |
+| 8. 统计相关接口 | 24qbIOnom | `（目录占位，无正文）` | post | - |
+| 9. 销售计划 | 24rDKKxIG | `（目录占位，无正文）` | post | - |
 
 ## 接口文档 / 3. 统一查询接口
 
@@ -104,9 +104,9 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 分页查询客户轨迹 | 1kFT56gIa | `https://open.workec.com/v2/customer/getTrajectory` | post | [raw](docs/raw/042-分页查询客户轨迹-1kFT56gIa.md) |
 | 导出历史电话记录 | trX0FFh0N | `https://open.workec.com/v2/record/telRecordHistoryQuery` | post | [raw](docs/raw/050-导出历史电话记录-trX0FFh0N.md) |
-| 导出历史跟进记录 | TEKv6O0rw | `（富文本/未提取）` | post | - |
-| 导出跟进记录 | TEKenTnxK | `（富文本/未提取）` | post | - |
-| 批量添加跟进记录 | TEKMFExzK | `（富文本/未提取）` | post | - |
+| 导出历史跟进记录 | TEKv6O0rw | `https://open.workec.com/v2/trajectory/findHistoryUserTrajectory` | post | [raw](docs/raw/rt-导出历史跟进记录-TEKv6O0rw.md) |
+| 导出跟进记录 | TEKenTnxK | `https://open.workec.com/v2/trajectory/findUserTrajectory` | post | [raw](docs/raw/rt-导出跟进记录-TEKenTnxK.md) |
+| 批量添加跟进记录 | TEKMFExzK | `https://open.workec.com/v2/trajectory/saveUserTrajectory` | post | [raw](docs/raw/rt-批量添加跟进记录-TEKMFExzK.md) |
 | 添加电话记录 | tvpLVa1Ib | `https://open.workec.com/v2/record/addTelRecord` | post | [raw](docs/raw/051-添加电话记录-tvpLVa1Ib.md) |
 | 电话外呼 | 26Ycn7Sj6 | `https://open.workec.com/v2/record/call` | post | [raw](docs/raw/043-电话外呼-26Ycn7Sj6.md) |
 | 电话空闲用户 | L3tbI5T7v | `https://open.workec.com/v2/record/getFreeStatusUid` | post | [raw](docs/raw/044-电话空闲用户-L3tbI5T7v.md) |
@@ -119,7 +119,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 架构信息 | 26E1HRnwW | `https://open.workec.com/v2/org/struct/info` | get | [raw](docs/raw/053-架构信息-26E1HRnwW.md) |
 | 查询客户分组 | 24ec9tmTQ | `https://open.workec.com/v2/customer/getCustomerGroup` | get | [raw](docs/raw/054-查询客户分组-24ec9tmTQ.md) |
-| 获取员工签到记录 | 1Rb4uSYM7 | `（富文本/未提取）` | post | - |
+| 获取员工签到记录 | 1Rb4uSYM7 | `https://open.workec.com/v2/customer/getCrmVisitDetails` | post | [raw](docs/raw/rt-获取员工签到记录-1Rb4uSYM7.md) |
 
 ## 接口文档 / 5. 架构和权限 / 角色相关接口
 
@@ -137,13 +137,13 @@
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 从回收站恢复员工 | 1VIyGaKti | `（富文本/未提取）` | post | - |
-| 修改员工 | 2cvZN9q5if | `（富文本/未提取）` | post | - |
+| 从回收站恢复员工 | 1VIyGaKti | `https://open.workec.com/v2/org/user/recover` | post | [raw](docs/raw/rt-从回收站恢复员工-1VIyGaKti.md) |
+| 修改员工 | 2cvZN9q5if | `https://open.workec.com/v2/org/user/updateUser` | post | [raw](docs/raw/rt-修改员工-2cvZN9q5if.md) |
 | 创建员工 | 26ELEHEgC | `https://open.workec.com/v2/org/user/create` | post | [raw](docs/raw/067-创建员工-26ELEHEgC.md) |
-| 删除员工 | 2cvalq3BCb | `（富文本/未提取）` | post | - |
+| 删除员工 | 2cvalq3BCb | `https://open.workec.com/v2/org/user/delete` | post | [raw](docs/raw/rt-删除员工-2cvalq3BCb.md) |
 | 启用/禁用员工 | 26EdkJee8 | `https://open.workec.com/v2/org/user/onoff` | post | [raw](docs/raw/066-启用_禁用员工-26EdkJee8.md) |
 | 新增绑定&解绑企微关系 | 3Yign46G8 | `https://open.workec.com/v2/idmapping` | post | [raw](docs/raw/064-新增绑定&解绑企微关系-3Yign46G8.md) |
-| 获取指定员工信息 | TFhDguiys | `（富文本/未提取）` | post | - |
+| 获取指定员工信息 | TFhDguiys | `https://open.workec.com/v2/org/user/findUserInfoById` | post | [raw](docs/raw/rt-获取指定员工信息-TFhDguiys.md) |
 
 ## 接口文档 / 5. 架构和权限 / 部门相关接口
 
@@ -171,7 +171,7 @@
 | 获取客户自定义字段 | 26fdLfhUC | `https://open.workec.com/v2/config/getFieldMapping` | get | [raw](docs/raw/080-获取客户自定义字段-26fdLfhUC.md) |
 | 获取客户进展信息 | 26hABKSFA | `https://open.workec.com/v2/config/getStages` | get | [raw](docs/raw/083-获取客户进展信息-26hABKSFA.md) |
 | 获取来源信息 | 26gj45QnQ | `https://open.workec.com/v2/customer/getChannelSource` | get | [raw](docs/raw/082-获取来源信息-26gj45QnQ.md) |
-| 获取级联字段信息 | 2TWyqqeuLK | `（富文本/未提取）` | post | - |
+| 获取级联字段信息 | 2TWyqqeuLK | `https://open.workec.com/v2/customer/getCasCadeFieldMapping` | post | [raw](docs/raw/rt-获取级联字段信息-2TWyqqeuLK.md) |
 
 ## 接口文档 / 8. 统计相关接口
 
@@ -193,7 +193,7 @@
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 销售计划模板 | 2bmOuCXuJX | `（富文本/未提取）` | post | - |
+| 销售计划模板 | 2bmOuCXuJX | `https://open.workec.com/v2/plan/getPlanTemplate` | post | [raw](docs/raw/rt-销售计划模板-2bmOuCXuJX.md) |
 
 ## 接口文档 / 10. 订单&产品
 
@@ -235,8 +235,8 @@
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
 | 修改标签分组名称 | 1F5PnjipWz | `https://open.workec.com/v2/label/updateLabelGroupName` | post | [raw](docs/raw/136-修改标签分组名称-1F5PnjipWz.md) |
-| 创建标签 | 1RVfXOvbS | `（富文本/未提取）` | post | - |
-| 创建标签分组 | 1RVNiDesh | `（富文本/未提取）` | post | - |
+| 创建标签 | 1RVfXOvbS | `https://open.workec.com/v2/label/addLabel` | post | [raw](docs/raw/rt-创建标签-1RVfXOvbS.md) |
+| 创建标签分组 | 1RVNiDesh | `https://open.workec.com/v2/label/addLabelGroup` | post | [raw](docs/raw/rt-创建标签分组-1RVNiDesh.md) |
 | 删除客户标签 | 1F5G7OmH9c | `https://open.workec.com/v2/label/deleteCrmLabels` | post | [raw](docs/raw/135-删除客户标签-1F5G7OmH9c.md) |
 | 更新客户标签 | 1jx5FRbcm | `https://open.workec.com/v2/label/update` | post | [raw](docs/raw/134-更新客户标签-1jx5FRbcm.md) |
 | 获取标签信息 | 26g0fHgi4 | `https://open.workec.com/v2/config/getLabelInfo` | get | [raw](docs/raw/132-获取标签信息-26g0fHgi4.md) |
@@ -245,7 +245,7 @@
 
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
-| 企业客户其他接口 | 2SJl9Teyph | `（富文本/未提取）` | post | - |
+| 企业客户其他接口 | 2SJl9Teyph | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-企业客户其他接口-2SJl9Teyph.md) |
 | 删除企业联系人 | 2SJk6sqbrj | `https://open.workec.com/v2/contactbook/delete` | post | [raw](docs/raw/139-删除企业联系人-2SJk6sqbrj.md) |
 | 新增企业联系人 | 2SJjr3qiRM | `https://open.workec.com/v2/contactbook/add` | post | [raw](docs/raw/138-新增企业联系人-2SJjr3qiRM.md) |
 | 更新企业联系人 | 2SJkRkYpZY | `https://open.workec.com/v2/contactbook/update` | post | [raw](docs/raw/140-更新企业联系人-2SJkRkYpZY.md) |
@@ -324,21 +324,21 @@
 | 接口 | 文档 ID | URL | 方法 | 原文 |
 | :--- | :--- | :--- | :--- | :--- |
 | c# sdk接入 | 109Afvd2ls | `https://open.workec.com/v2/customer/addCustomer` | post | [raw](docs/raw/189-c# _dk接入-109Afvd2ls.md) |
-| java sdk 通用调用接入 | 1eRT3azoOM | `（富文本/未提取）` | post | [raw](docs/raw/196-java _dk 通用调用接入-1eRT3azoOM.md) |
-| maven版本管理 | 1jSJquAT6 | `（富文本/未提取）` | post | [raw](docs/raw/179-maven版本管理-1jSJquAT6.md) |
+| java sdk 通用调用接入 | 1eRT3azoOM | `（文档类，无接口URL）` | post | [raw](docs/raw/196-java _dk 通用调用接入-1eRT3azoOM.md) |
+| maven版本管理 | 1jSJquAT6 | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-maven版本管理-1jSJquAT6.md) |
 | php sdk接入 | 1jTl1tyUS | `https://open.workec.com/v2/customer/addCustomer` | post | [raw](docs/raw/180-php _dk接入-1jTl1tyUS.md) |
 | php sdk接入-文件上传 | 2ENHKBXKUO | `https://open.workec.com/v2/customer/file/upload` | post | [raw](docs/raw/181-php _dk接入-文件上传-2ENHKBXKUO.md) |
-| 业务响应码说明 | 1iqT8Bqqm | `（富文本/未提取）` | post | [raw](docs/raw/184-业务响应码说明-1iqT8Bqqm.md) |
-| 主动推送 | 1jTSbKY3c | `（富文本/未提取）` | post | [raw](docs/raw/182-主动推送-1jTSbKY3c.md) |
-| 主动推送回调 | 30ksnVNELb | `（富文本/未提取）` | post | [raw](docs/raw/197-主动推送回调-30ksnVNELb.md) |
-| 加密方式调用API接口 | KeDJo1Wh5 | `（富文本/未提取）` | post | [raw](docs/raw/192-加密方式调用API接口-KeDJo1Wh5.md) |
-| 地区数据 | 1Z1Tl41joY | `（富文本/未提取）` | post | [raw](docs/raw/195-地区数据-1Z1Tl41joY.md) |
-| 百度营销对接指引 | 2UKcFWNwGV | `（富文本/未提取）` | post | [raw](docs/raw/190-百度营销对接指引-2UKcFWNwGV.md) |
-| 相关ID获取指引 | jnfYEiJbU | `（富文本/未提取）` | post | [raw](docs/raw/194-相关ID获取指引-jnfYEiJbU.md) |
+| 业务响应码说明 | 1iqT8Bqqm | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-业务响应码说明-1iqT8Bqqm.md) |
+| 主动推送 | 1jTSbKY3c | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-主动推送-1jTSbKY3c.md) |
+| 主动推送回调 | 30ksnVNELb | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-主动推送回调-30ksnVNELb.md) |
+| 加密方式调用API接口 | KeDJo1Wh5 | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-加密方式调用API接口-KeDJo1Wh5.md) |
+| 地区数据 | 1Z1Tl41joY | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-地区数据-1Z1Tl41joY.md) |
+| 百度营销对接指引 | 2UKcFWNwGV | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-百度营销对接指引-2UKcFWNwGV.md) |
+| 相关ID获取指引 | jnfYEiJbU | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-相关ID获取指引-jnfYEiJbU.md) |
 | 第三方应用实时同步客户数据到ec | 107xvHXFBM | `https://open.workec.com/v2/push/customer` | post | [raw](docs/raw/188-第三方应用实时同步客户数据到ec-107xvHXFBM.md) |
-| 系统字段对照表 | 1jRy6T9uy | `（富文本/未提取）` | post | [raw](docs/raw/186-系统字段对照表-1jRy6T9uy.md) |
-| 统计相关接口说明 | 1jStMSEdM | `（富文本/未提取）` | post | [raw](docs/raw/183-统计相关接口说明-1jStMSEdM.md) |
-| 自定义字段说明 | 2TpgKTWyDi | `（富文本/未提取）` | post | [raw](docs/raw/187-自定义字段说明-2TpgKTWyDi.md) |
-| 认证信息查看 | 7wQRq1umF | `（富文本/未提取）` | post | - |
-| 轨迹类型 | 1jPZyYjTY | `（富文本/未提取）` | post | [raw](docs/raw/185-轨迹类型-1jPZyYjTY.md) |
-| 通话方式-枚举类型 | ZadL8Rrz0 | `（富文本/未提取）` | post | - |
+| 系统字段对照表 | 1jRy6T9uy | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-系统字段对照表-1jRy6T9uy.md) |
+| 统计相关接口说明 | 1jStMSEdM | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-统计相关接口说明-1jStMSEdM.md) |
+| 自定义字段说明 | 2TpgKTWyDi | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-自定义字段说明-2TpgKTWyDi.md) |
+| 认证信息查看 | 7wQRq1umF | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-认证信息查看-7wQRq1umF.md) |
+| 轨迹类型 | 1jPZyYjTY | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-轨迹类型-1jPZyYjTY.md) |
+| 通话方式-枚举类型 | ZadL8Rrz0 | `（文档类，无接口URL）` | post | [raw](docs/raw/rt-通话方式-枚举类型-ZadL8Rrz0.md) |
