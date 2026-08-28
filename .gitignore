@@ -8,3 +8,6 @@ t/servroot/
 t/nginx.pid
 t/logs/
 .DS_Store
+
+# 本地租户配置（含密钥，勿提交）
+conf/tenants.lua

@@ -186,6 +186,37 @@ fi[81344061].field_key          -- "vip_flag"
 
 loader 失败时不缓存、按刷新频率重试，不影响读取（fail-open）。
 
+## 多租户
+
+管理多个 EC 企业（租户）的客户端：
+
+```lua
+local tenant = require "resty.ecscrm.tenant"
+local mgr = tenant.new({
+    tenants = require("conf.tenants"),   -- { {name,type,origin,appkey,appsecret,cid,state}, ... }
+    defaults = { timeout = 8000 },       -- 合并进每个客户端的默认配置
+})
+local client = mgr:get("绿环再生资料-上游")   -- 按名称（懒创建并缓存）
+local ups   = mgr:get_by_type("up")           -- 按类型取全部（state~=enable 的跳过）
+mgr:list()                                    -- 元信息（不含密钥）
+```
+
+租户配置映射：`cid → corp_id`、`appkey → app_id`、`appsecret → app_secret`；每个租户的客户端实例独立持有字段定义缓存、限流计数（按 corp_id 隔离）等。
+
+## 真环境冒烟
+
+```bash
+# 1. 配置租户: 复制 conf/tenants.example.lua 为 conf/tenants.lua 并填入真实凭证（该文件已 gitignore）
+# 2. 运行只读冒烟（getFieldMapping + queryList 第一页，验证签名/连通性/字段自适配）:
+resty --http-conf "lua_ssl_trusted_certificate /etc/ssl/cert.pem; lua_ssl_verify_depth 5;" \
+    -I lib examples/smoke.lua [租户名称]
+```
+
+注意：
+- EC 证书链为 TrustAsia 3 层，OpenResty 默认 `lua_ssl_verify_depth=1` 会报
+  `20: unable to get local issuer certificate`，需提高到 `>=3`（nginx.conf 同理）。
+- 若返回 `1003 请求IP不合法`，需在企业后台【应用互联-API 开发接口】把出口 IP 加入信任 IP。
+
 ## 错误处理
 
 所有接口返回 `(data, err)`；成功时 `err == nil`，失败时 `err` 为 `EcError`：

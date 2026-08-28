@@ -8,7 +8,7 @@
 local request = require "resty.ecscrm.request"
 
 local _M = {
-    _VERSION = "0.4.0",
+    _VERSION = "0.5.0",
     _NAME = "lua-resty-ecscrm",
     _DESCRIPTION = "EC Open API v2 client for OpenResty",
 }
