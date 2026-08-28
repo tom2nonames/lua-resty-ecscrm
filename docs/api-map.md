@@ -222,10 +222,10 @@
 | 查询订单详情 | 1VNY08y6j | `https://open.workec.com/v2/sales/getSalesDetail` | post | - |
 | 编辑订单回款计划 | 27L5X0SFxO | `https://open.workec.com/v2/sales/updatePaymentPlan` | post | [raw](docs/raw/113-编辑订单回款计划-27L5X0SFxO.md) |
 | 获取产品分组 | 2LJtPrLlEQ | `https://open.workec.com/v2/sales/getProductGroupList` | get | [raw](docs/raw/119-获取产品分组-2LJtPrLlEQ.md) |
-| 获取产品自定义字段 | DZWoV1EkH | `https://open.workec.com/v2/sales/getProductFieldMapping` | post | [raw](docs/raw/124-获取产品自定义字段-DZWoV1EkH.md) |
+| 获取产品自定义字段 | DZWoV1EkH | `https://open.workec.com/v2/sales/getProductFieldMapping` | get | [raw](docs/raw/124-获取产品自定义字段-DZWoV1EkH.md) |
 | 获取订单合同 | 1PSaaqiw1c | `https://open.workec.com/v2/sales/getSaleContractList` | post | [raw](docs/raw/102-获取订单合同-1PSaaqiw1c.md) |
 | 获取订单回款 | g0TGcmWnP | `https://open.workec.com/v2/sales/getPaymentRecord` | post | [raw](docs/raw/127-获取订单回款-g0TGcmWnP.md) |
-| 获取订单字段信息 | 1VLid6K74 | `https://open.workec.com/v2/sales/getSalesFieldMapping` | post | - |
+| 获取订单字段信息 | 1VLid6K74 | `https://open.workec.com/v2/sales/getSalesFieldMapping` | get | - |
 | 获取订单状态 | r58NGFLPZ | `https://open.workec.com/v2/sales/getStatus` | post | [raw](docs/raw/128-获取订单状态-r58NGFLPZ.md) |
 | 获取订单附件 | 1SyJwhmIC6 | `https://open.workec.com/v2/sales/getSalesFiles` | post | [raw](docs/raw/103-获取订单附件-1SyJwhmIC6.md) |
 | 订单回款计划列表 | 27LEDS6avi | `https://open.workec.com/v2/sales/getPaymentPlanList` | post | [raw](docs/raw/115-订单回款计划列表-27LEDS6avi.md) |

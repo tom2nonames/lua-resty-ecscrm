@@ -44,8 +44,8 @@ _M.CURRENCY = {
 local DEF_ENDPOINTS = {
     customer = { method = "GET",  path = "/v2/config/getFieldMapping" },
     contact  = { method = "GET",  path = "/v2/config/getBookFieldMapping" },
-    order    = { method = "POST", path = "/v2/sales/getSalesFieldMapping" },
-    product  = { method = "POST", path = "/v2/sales/getProductFieldMapping" },
+    order    = { method = "GET",  path = "/v2/sales/getSalesFieldMapping" },
+    product  = { method = "GET",  path = "/v2/sales/getProductFieldMapping" },
     lead     = { method = "POST", path = "/v2/clue/getCustomField" },
     cascade  = { method = "POST", path = "/v2/customer/getCasCadeFieldMapping" },
 }
@@ -61,31 +61,64 @@ local DEFAULT_KEY_REFRESH = 300   -- 字段键映射刷新频率（秒）
 local ALL_KINDS = { "customer", "contact", "order", "product", "lead" }
 
 --- 规范化字段定义列表 -> { [fieldId]=定义 }
--- 定义条目字段: fieldId, fieldName, filedType/fieldType, fieldParam=[{paramId,paramName,paramSort}]
+-- 兼容各模块接口的键名/结构差异:
+--   客户 getFieldMapping:      {fieldId, fieldName, filedType, fieldParam=[{paramId,paramName}]}
+--   联系人 getBookFieldMapping: {id, text, type, params=[{id,name}]}
+--   订单/产品 getSales/ProductFieldMapping: 分组结构 {groupId, groupName, fields=[{id,name,type,params=[{id,value}]}]}
+--     —— 分组结构会自动展开为平铺列表
 -- @param defs table|nil 字段定义接口返回的 data
--- @return table { [tostring(fieldId)] = {field_id, field_name, field_type, options={id->name}, raw} }
+-- @return table { [tostring(fieldId)] = {field_id, field_name, field_type, options={id->name}, stype?, raw} }
 function _M.normalize_defs(defs)
     local out = {}
     if type(defs) ~= "table" then return out end
-    for _, d in ipairs(defs) do
-        if type(d) == "table" and d.fieldId ~= nil then
-            local ftype = d.fieldType or d.filedType or d.field_type
-            local def = {
-                field_id   = d.fieldId,
-                field_name = d.fieldName or "",
-                field_type = tonumber(ftype),
-                raw        = d,
-            }
-            if type(d.fieldParam) == "table" then
-                local opts = {}
-                for _, p in ipairs(d.fieldParam) do
-                    if type(p) == "table" and p.paramId ~= nil then
-                        opts[tostring(p.paramId)] = p.paramName or tostring(p.paramId)
-                    end
+
+    -- 订单/产品分组结构: [{groupId, groupName, fields=[...]}] -> 平铺
+    if defs[1] ~= nil and type(defs[1]) == "table" and defs[1].fields ~= nil then
+        local flat = {}
+        for _, group in ipairs(defs) do
+            if type(group.fields) == "table" then
+                for _, f in ipairs(group.fields) do
+                    f._group_id = group.groupId
+                    f._group_name = group.groupName
+                    flat[#flat + 1] = f
                 end
-                def.options = opts
             end
-            out[tostring(d.fieldId)] = def
+        end
+        defs = flat
+    end
+
+    for _, d in ipairs(defs) do
+        if type(d) == "table" then
+            local fid = d.fieldId or d.id
+            local fname = d.fieldName or d.text or d.name
+            local ftype = d.fieldType or d.filedType or d.type
+            if fid ~= nil then
+                local def = {
+                    field_id   = fid,
+                    field_name = fname or "",
+                    field_type = tonumber(ftype),
+                    stype      = d.stype,   -- 订单: 0=自定义字段, 1+ 基础/主题/客户等
+                    group_id   = d._group_id,
+                    group_name = d._group_name,
+                    raw        = d,
+                }
+                -- 选项参数: fieldParam[{paramId,paramName}] / params[{id,name}] / params[{id,value}] / params[{key,value}]
+                local params = d.fieldParam or d.params
+                if type(params) == "table" then
+                    local opts = {}
+                    for _, p in ipairs(params) do
+                        if type(p) == "table" then
+                            local pid = p.paramId or p.id or p.key
+                            local pname = p.paramName or p.name or p.value
+                            if pid ~= nil then
+                                opts[tostring(pid)] = pname or tostring(pid)
+                            end
+                        end
+                    end
+                    def.options = opts
+                end
+                out[tostring(fid)] = def
+            end
         end
     end
     return out

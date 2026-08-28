@@ -53,7 +53,7 @@ end
 
 --- 获取订单字段信息
 function _M.get_sales_field_mapping(self, params, opts)
-    return self._client:request("POST", "/v2/sales/getSalesFieldMapping", params, opts)
+    return self._client:request("GET", "/v2/sales/getSalesFieldMapping", params, opts)
 end
 
 --- 获取订单状态
@@ -126,7 +126,7 @@ end
 
 --- 获取产品自定义字段
 function _M.get_product_field_mapping(self, params, opts)
-    return self._client:request("POST", "/v2/sales/getProductFieldMapping", params, opts)
+    return self._client:request("GET", "/v2/sales/getProductFieldMapping", params, opts)
 end
 
 ----------------------------------------------------------------------

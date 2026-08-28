@@ -29,11 +29,17 @@ end
 local ecscrm = require "resty.ecscrm"
 local tenant_mgr = require "resty.ecscrm.tenant"
 
+-- 字段键映射草稿（conf/field_keys.lua，可由 tools/gen_field_keys.py 重新生成）
+local ok_keys, field_keys = pcall(require, "conf.field_keys")
+
 local mgr = tenant_mgr.new({
     tenants = targets,
     defaults = {
         timeout = 10000,
         rate_limit = true,       -- 客户端限流守卫开启
+        field_key_loader = ok_keys and function()
+            return field_keys
+        end or nil,
     },
 })
 
@@ -75,7 +81,7 @@ for _, t in ipairs(targets) do
                         -- 适配后的形态：展示前 3 个字段的 业务键/名称/值
                         local sample = {}
                         for i = 1, math.min(3, #fi) do
-                            sample[#sample + 1] = tostring(fi[i].field_key) .. "=" .. tostring(fi[i].raw)
+                            sample[#sample + 1] = tostring(fi[i].field_key) .. "(" .. tostring(fi[i].field_name) .. ")=" .. tostring(fi[i].raw)
                         end
                         out.fieldInfos = "已适配(" .. #fi .. "): " .. table.concat(sample, ", ")
                     else

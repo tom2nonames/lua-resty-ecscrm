@@ -11,3 +11,4 @@ t/logs/
 
 # 本地租户配置（含密钥，勿提交）
 conf/tenants.lua
+conf/field_keys.lua
