@@ -8,7 +8,7 @@
   sys_user : id<-userId, cid<-租户cid, dept_id<-struct.users[userId].deptId,
              username<-account, password<-占位串(待后台重置), real_name<-name,
              phone<-mobile, email<-email(空->NULL), role_code<-NULL(先不填),
-             is_active<-status==1, is_deleted<-discard==1
+             title<-title(职位), is_active<-status==1, is_deleted<-discard==1
   tenants  : 跳过（已存在一致的 4 行）
 
 用法:
@@ -89,9 +89,10 @@ def main():
             email = e.get("email") or None
             lines.append(
                 "INSERT INTO crm.sys_user (id, cid, dept_id, username, password, real_name, phone, email, "
-                "role_code, is_active, is_deleted) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s);"
+                "role_code, title, is_active, is_deleted) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s, %s);"
                 % (q(str(uid)), q(cid), q(str(u.get("deptId")) if u.get("deptId") is not None else None),
                    q(username), q(PASSWORD_PLACEHOLDER), q(e.get("name")), q(e.get("mobile")), q(email),
+                   q(e.get("title")),
                    "TRUE" if u.get("status") == 1 else "FALSE",
                    "TRUE" if e.get("discard") == 1 else "FALSE")
             )
