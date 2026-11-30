@@ -44,6 +44,18 @@ end
 function _M.user_bind_wecom(self, params, opts)
     return self._client:request("POST", "/v2/idmapping", params, opts)
 end
+function _M.user_delete(self, params, opts)
+    return self._client:request("POST", "/v2/org/user/delete", params, opts)
+end
+function _M.user_recover(self, params, opts)
+    return self._client:request("POST", "/v2/org/user/recover", params, opts)
+end
+function _M.user_update(self, params, opts)
+    return self._client:request("POST", "/v2/org/user/updateUser", params, opts)
+end
+function _M.user_info(self, params, opts)
+    return self._client:request("POST", "/v2/org/user/findUserInfoById", params, opts)
+end
 
 -- ===== 部门 =====
 function _M.dept_create(self, params, opts)

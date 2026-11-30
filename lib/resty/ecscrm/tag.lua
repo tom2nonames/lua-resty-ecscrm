@@ -1,10 +1,19 @@
 --- EC Open API v2 客户标签管理域
 -- 文档: https://open.workec.com/newdoc/（接口文档 / 11. 客户标签管理）
--- 注: 创建标签/创建标签分组为富文本文档未提取到 URL，暂缺
 local _M = {}
 
 function _M.new(client)
     return setmetatable({ _client = client }, { __index = _M })
+end
+
+--- 创建标签
+function _M.add_label(self, params, opts)
+    return self._client:request("POST", "/v2/label/addLabel", params, opts)
+end
+
+--- 创建标签分组
+function _M.add_label_group(self, params, opts)
+    return self._client:request("POST", "/v2/label/addLabelGroup", params, opts)
 end
 
 --- 更新客户标签

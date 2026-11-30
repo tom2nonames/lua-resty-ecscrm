@@ -29,6 +29,7 @@ local DOMAIN_MODULES = {
     lead     = "resty.ecscrm.lead",
     ai       = "resty.ecscrm.ai",
     order    = "resty.ecscrm.order",
+    wecom    = "resty.ecscrm.wecom",
 }
 
 --- 校验配置

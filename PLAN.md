@@ -184,6 +184,7 @@ lua-resty-ecscrm/
 | **0.3.0** 自定义字段适配 | fields.lua 适配器 + 读接口自动接入 | 自定义字段富记录/定义缓存/级联名称 | ✅ 121 单元 + 34 集成全绿（0.3.0） |
 | **0.4.0** 字段键映射 | config.field_key_loader 自定义函数按频率拉取键映射并缓存 | field_key 业务键转换 + 业务键索引 | ✅ 129 单元 + 34 集成全绿（0.4.0） |
 | **0.5.0** 多租户+真环境冒烟 | tenant.lua 租户管理、conf/tenants（gitignore）、smoke.lua | 按名称/类型取客户端、真环境验证 | ✅ 138 单元 + 34 集成全绿；真环境 2/4 租户连通（2 家待加 IP 白名单） |
+| **0.5.x 补全** 接口补全 + 推送文档 | 补 17 个接口（客户 4：share/face/delcrms/getCrmVisitDetails；组织 4：user delete/recover/update/findUserInfoById；标签 2：addLabel/addLabelGroup；轨迹 3：find*/save；推送 1：push/customer；销售计划 1：getPlanTemplate；企微 2：selfbuilt/addwechat）；新增 `docs/push-types.md`；响应层兼容 `errCode/errMsg` 包裹 | 接口覆盖 124/148（仅剩待办域 24 个，计划内「待上线」暂缓） | ✅ 141 单元 + 34 集成全绿 |
 
 **工时粗估**：M1~M2（基础能力）约 2~3 天；M3~M4（优先域）约 2~3 天；M5~M7 约 3~4 天；M9 约 1 天。**0.1.0（不含订单域）约 8~12 人日**；订单域（M8）后续约 2~3 人日（0.2.0，不含真环境联调）。
 

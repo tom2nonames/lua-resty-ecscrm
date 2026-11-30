@@ -135,4 +135,32 @@ function _M.get_customer_group(self, params, opts)
     return self._client:request("GET", "/v2/customer/getCustomerGroup", params, opts)
 end
 
+--- 共享客户
+-- @param params table {optUserid, crmIds[], userIds[], type=1|2}
+--   type=1 保持原有共享关系新增；2 用新共享同事覆盖
+function _M.share_customer(self, params, opts)
+    return self._client:request("POST", "/v2/customer/share", params, opts)
+end
+
+--- 获取客户头像
+-- @param params table {pageNo, pageSize, crmIdList[]}；传 crmIdList 时忽略分页（最多 200）
+-- @return data table[] {crmId, face, name}
+function _M.get_face(self, params, opts)
+    return self._client:request("POST", "/v2/customer/face", params, opts)
+end
+
+--- 获取删除客户（按 lastId 翻页，startTime/endTime 最大间隔 7 天）
+-- 注意：该接口用 errCode/errMsg 包裹，response.lua 已兼容
+-- @param params table {startTime, endTime, lastId}
+-- @return data table[] {crmId, delTime, id}
+function _M.deleted_customers(self, params, opts)
+    return self._client:request("POST", "/v2/customer/delcrms", params, opts)
+end
+
+--- 获取员工签到记录（拜访详情）
+-- @param params table {userIds[], deptIds[], startTime, endTime, pageNo, pageSize}
+function _M.visit_details(self, params, opts)
+    return self._client:request("POST", "/v2/customer/getCrmVisitDetails", params, opts)
+end
+
 return _M

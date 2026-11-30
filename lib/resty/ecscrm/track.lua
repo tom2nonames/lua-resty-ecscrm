@@ -1,10 +1,24 @@
 --- EC Open API v2 沟通记录 & 轨迹域
 -- 文档: https://open.workec.com/newdoc/（接口文档 / 4. 沟通记录 & 轨迹）
--- 注: 导出跟进记录 / 批量添加跟进记录 / 导出历史跟进记录 为富文本文档未提取到 URL，暂缺
 local _M = {}
 
 function _M.new(client)
     return setmetatable({ _client = client }, { __index = _M })
+end
+
+--- 导出跟进记录
+function _M.find_user_trajectory(self, params, opts)
+    return self._client:request("POST", "/v2/trajectory/findUserTrajectory", params, opts)
+end
+
+--- 导出历史跟进记录
+function _M.find_history_user_trajectory(self, params, opts)
+    return self._client:request("POST", "/v2/trajectory/findHistoryUserTrajectory", params, opts)
+end
+
+--- 批量添加跟进记录（单次 ≤200 条，逐条返回 errCode/errMsg）
+function _M.save_user_trajectory(self, params, opts)
+    return self._client:request("POST", "/v2/trajectory/saveUserTrajectory", params, opts)
 end
 
 --- 分页查询客户轨迹

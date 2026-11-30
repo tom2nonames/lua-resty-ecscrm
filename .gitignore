@@ -13,3 +13,9 @@ t/logs/
 conf/tenants.lua
 conf/field_keys.lua
 examples/samples/
+
+# 本地测试依赖/临时目录
+.perl5/
+.cpanm/
+.tmp-resty/
+.dbx-tmp/

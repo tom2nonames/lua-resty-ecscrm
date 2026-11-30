@@ -55,6 +55,10 @@ describe("customer domain", function()
       { "get_repeat_mobile", "/v2/customer/getRepeatMobile" },
       { "check_repeat_number", "/v2/customer/checkRepeatNumber" },
       { "query_label", "/v2/customer/queryLabel" },
+      { "share_customer", "/v2/customer/share" },
+      { "get_face", "/v2/customer/face" },
+      { "deleted_customers", "/v2/customer/delcrms" },
+      { "visit_details", "/v2/customer/getCrmVisitDetails" },
     }
     for _, case in ipairs(cases) do
       local fn = c.customer[case[1]]

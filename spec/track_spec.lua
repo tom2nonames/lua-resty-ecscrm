@@ -36,6 +36,9 @@ describe("track domain", function()
       { "get_free_status_uid", "/v2/record/getFreeStatusUid" },
       { "add_api_tel_record", "/v2/record/addApiTelRecord" },
       { "get_tel_voice", "/v2/record/getTelVoice" },
+      { "find_user_trajectory", "/v2/trajectory/findUserTrajectory" },
+      { "find_history_user_trajectory", "/v2/trajectory/findHistoryUserTrajectory" },
+      { "save_user_trajectory", "/v2/trajectory/saveUserTrajectory" },
     }
     for _, case in ipairs(cases) do
       local fn = c.track[case[1]]

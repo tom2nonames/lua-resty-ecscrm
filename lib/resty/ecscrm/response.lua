@@ -30,13 +30,17 @@ function _M.parse(http_status, body)
 
     local code = decoded.code
     if type(code) ~= "number" then
+        -- 少数接口使用 errCode/errMsg 包裹（如 /v2/customer/delcrms）
+        code = decoded.errCode
+    end
+    if type(code) ~= "number" then
         return nil, errors.new_error(-4, "missing numeric code in response body",
             http_status, errors.ERR_TYPE.PROTOCOL)
     end
     if code == 200 then
         return decoded.data, nil
     end
-    return nil, errors.new_error(code, decoded.msg, http_status)
+    return nil, errors.new_error(code, decoded.msg or decoded.errMsg, http_status)
 end
 
 return _M

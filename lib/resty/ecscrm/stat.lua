@@ -19,6 +19,10 @@ end
 function _M.select_order_count(self, params, opts)
     return self._client:request("POST", "/v2/special/select", params, opts)
 end
+--- 销售计划模板
+function _M.get_plan_template(self, params, opts)
+    return self._client:request("POST", "/v2/plan/getPlanTemplate", params, opts)
+end
 
 -- ===== 统计 =====
 function _M.phone_digital(self, params, opts)

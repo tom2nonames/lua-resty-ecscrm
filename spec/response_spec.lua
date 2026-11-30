@@ -53,4 +53,15 @@ describe("response.parse", function()
     assert.is_nil(err)
     assert.are.equal(123, data.list[1].crmId)
   end)
+
+  it("supports errCode/errMsg envelope (delcrms)", function()
+    local body = '{"errCode":200,"errMsg":"成功","data":[{"crmId":1234513,"delTime":"1700000000000","id":"a1"}]}'
+    local data, err = response.parse(200, body)
+    assert.is_nil(err)
+    assert.are.equal(1234513, data[1].crmId)
+
+    local _, err2 = response.parse(200, '{"errCode":1004,"errMsg":"认证失败"}')
+    assert.are.equal(1004, err2.code)
+    assert.are.equal("认证失败", err2.msg)
+  end)
 end)

@@ -11,6 +11,12 @@ function _M.send_notice(self, params, opts)
     return self._client:request("POST", "/v2/im/message/send", params, opts)
 end
 
+--- 第三方应用实时同步客户数据到 EC
+-- 入参参考文档 107xvHXFBM（批量同步客户，单次条目数有限制）
+function _M.push_customer(self, params, opts)
+    return self._client:request("POST", "/v2/push/customer", params, opts)
+end
+
 --- 查询主动推送接口
 -- 入参: {beginTime="yyyy-MM-dd HH:mm:ss", endTime=..., pageSize?<=1000, onlyError?=true}
 -- 无分页；只能查询最近半年；数据多时按时间段拆查
