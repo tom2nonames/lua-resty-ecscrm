@@ -30,6 +30,8 @@ local DOMAIN_MODULES = {
     ai       = "resty.ecscrm.ai",
     order    = "resty.ecscrm.order",
     wecom    = "resty.ecscrm.wecom",
+    todo     = "resty.ecscrm.todo",
+    task_rule = "resty.ecscrm.task_rule",
 }
 
 --- 校验配置

@@ -51,7 +51,7 @@ HTTP 429 表示网关拒绝；业务码 1010（总次数超限）、1011（接�
 | 12. 企业联系人 | 5 | 增删改查 |
 | 13. 推送通知 | 2 | 第三方发送通知、查询主动推送 |
 | 14. 汇营销（线索） | 3 | 录入线索、线索自定义字段 |
-| 15. 新版待办及任务 | 18 | **待上线**，仅预留命名空间 |
+| 15. 新版待办及任务 | 24 | 待办 8 / 电话任务 9 / 周期规则 9（0.5.x 已实现，模块 client.todo / client.task_rule） |
 | 16. EC 企业微信版 | 2 | 自建应用、加微信任务 |
 | 17. AI 相关 | 2 | 沟通数据上传分析、查询分析 |
 
@@ -184,7 +184,7 @@ lua-resty-ecscrm/
 | **0.3.0** 自定义字段适配 | fields.lua 适配器 + 读接口自动接入 | 自定义字段富记录/定义缓存/级联名称 | ✅ 121 单元 + 34 集成全绿（0.3.0） |
 | **0.4.0** 字段键映射 | config.field_key_loader 自定义函数按频率拉取键映射并缓存 | field_key 业务键转换 + 业务键索引 | ✅ 129 单元 + 34 集成全绿（0.4.0） |
 | **0.5.0** 多租户+真环境冒烟 | tenant.lua 租户管理、conf/tenants（gitignore）、smoke.lua | 按名称/类型取客户端、真环境验证 | ✅ 138 单元 + 34 集成全绿；真环境 2/4 租户连通（2 家待加 IP 白名单） |
-| **0.5.x 补全** 接口补全 + 推送文档 | 补 17 个接口（客户 4：share/face/delcrms/getCrmVisitDetails；组织 4：user delete/recover/update/findUserInfoById；标签 2：addLabel/addLabelGroup；轨迹 3：find*/save；推送 1：push/customer；销售计划 1：getPlanTemplate；企微 2：selfbuilt/addwechat）；新增 `docs/push-types.md`；响应层兼容 `errCode/errMsg` 包裹 | 接口覆盖 124/148（仅剩待办域 24 个，计划内「待上线」暂缓） | ✅ 141 单元 + 34 集成全绿 |
+| **0.5.x 补全** 接口补全 + 推送文档 | 补 17 个接口（客户 4：share/face/delcrms/getCrmVisitDetails；组织 4：user delete/recover/update/findUserInfoById；标签 2：addLabel/addLabelGroup；轨迹 3：find*/save；推送 1：push/customer；销售计划 1：getPlanTemplate；企微 2：selfbuilt/addwechat）；新增 `docs/push-types.md`；响应层兼容 `errCode/errMsg` 包裹 | 接口覆盖 148/148（含待办 8 / 任务 9 / 规则 9） | ✅ 146 单元 + 34 集成全绿 |
 
 **工时粗估**：M1~M2（基础能力）约 2~3 天；M3~M4（优先域）约 2~3 天；M5~M7 约 3~4 天；M9 约 1 天。**0.1.0（不含订单域）约 8~12 人日**；订单域（M8）后续约 2~3 人日（0.2.0，不含真环境联调）。
 
@@ -215,7 +215,7 @@ lua-resty-ecscrm/
 | Test::Nginx 环境依赖（perl/prove、真实 nginx 进程） | CI 复杂度上升 | CI 镜像预装依赖；本地 `make test` 一键跑全部测试 |
 | 限流 | 线上被限 | 客户端守卫 + 批量接口优先（官方建议） |
 | 文件上传/异步导出格式差异 | M5 风险 | 独立集成测试步骤，不阻塞主流程 |
-| 新版待办/任务「待上线」 | 接口可能变动 | 仅预留命名空间，不实现 |
+| 新版待办/任务文档存在 newTask/task 两版路径 | 调用路径选错 | 统一用文档「接口信息」中的 `/v2/newTask/*`；旧版 `/v2/task/*`（query 需 userType）未封装 |
 | 订单域延后实现 | 文档可能变动 | M8 开工前重新拉取文档核对 api-map |
 | 签名/时间戳细节（毫秒、大小写） | 全部调用失败 | 单测 + Test::Nginx 真实请求头断言覆盖 |
 
