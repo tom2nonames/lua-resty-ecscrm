@@ -2,8 +2,9 @@ package = "lua-resty-ecscrm"
 version = "0.5.0-1"
 
 source = {
-    url = "git+https://github.com/ecscrm/lua-resty-ecscrm.git",
-    tag = "v0.5.0",
+    -- 实际仓库（私有 Gitea/Gogs，SSH 协议）；无 tag，按 main 分支取源
+    url = "git+ssh://git@tom2nonames/tom2nonames/lua-resty-ecscrm.git",
+    branch = "main",
 }
 
 description = {
@@ -47,6 +48,8 @@ build = {
         ["resty.ecscrm.contact"] = "lib/resty/ecscrm/contact.lua",
         ["resty.ecscrm.track"] = "lib/resty/ecscrm/track.lua",
         ["resty.ecscrm.task"] = "lib/resty/ecscrm/task.lua",
+        ["resty.ecscrm.task_rule"] = "lib/resty/ecscrm/task_rule.lua",
+        ["resty.ecscrm.todo"] = "lib/resty/ecscrm/todo.lua",
         ["resty.ecscrm.push"] = "lib/resty/ecscrm/push.lua",
         ["resty.ecscrm.callback"] = "lib/resty/ecscrm/callback.lua",
         ["resty.ecscrm.sign_sha256"] = "lib/resty/ecscrm/sign_sha256.lua",
@@ -59,5 +62,6 @@ build = {
         ["resty.ecscrm.order"] = "lib/resty/ecscrm/order.lua",
         ["resty.ecscrm.fields"] = "lib/resty/ecscrm/fields.lua",
         ["resty.ecscrm.tenant"] = "lib/resty/ecscrm/tenant.lua",
+        ["resty.ecscrm.wecom"] = "lib/resty/ecscrm/wecom.lua",
     },
 }
